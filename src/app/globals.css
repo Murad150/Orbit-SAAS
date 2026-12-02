@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 210 25% 98%;
+    --surface: 0 0% 100%;
+    --surface-2: 210 25% 96%;
+    --fg: 222 47% 11%;
+    --muted: 215 16% 46%;
+    --border: 214 28% 90%;
+    --accent: 243 75% 59%;
+    --accent-fg: 0 0% 100%;
+    --positive: 152 60% 34%;
+    --negative: 0 72% 48%;
+    --warning: 32 95% 40%;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 222 44% 6%;
+    --surface: 222 38% 9%;
+    --surface-2: 220 32% 13%;
+    --fg: 210 40% 98%;
+    --muted: 215 20% 64%;
+    --border: 218 28% 19%;
+    --accent: 239 84% 72%;
+    --accent-fg: 222 47% 11%;
+    --positive: 152 55% 52%;
+    --negative: 0 82% 68%;
+    --warning: 38 92% 60%;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent) / 0.7);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.25);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
