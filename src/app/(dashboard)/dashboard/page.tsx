@@ -9,6 +9,7 @@ import { StatCard, StatCardSkeleton } from "@/components/dashboard/StatCard";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Select } from "@/components/ui/Select";
+import { useProfile } from "@/hooks/useProfile";
 import { fetchOverview, fetchPlanRevenue, type OverviewData } from "@/lib/mockApi";
 import { planRevenue as seededPlanRevenue, overviewRanges, type OverviewRange } from "@/lib/mockData";
 
@@ -21,6 +22,7 @@ const greetingFor = (hour: number) => {
 };
 
 export default function DashboardPage() {
+  const profileName = useProfile((state) => state.profile.name);
   const [range, setRange] = useState<OverviewRange>("30d");
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [planData, setPlanData] = useState(seededPlanRevenue);
@@ -66,6 +68,7 @@ export default function DashboardPage() {
   }, []);
 
   const loading = status === "loading";
+  const firstName = profileName.trim().split(/\s+/)[0];
   const rangeLabel =
     overviewRanges.find((option) => option.value === range)?.label ?? "Last 30 days";
 
@@ -77,7 +80,7 @@ export default function DashboardPage() {
             {rangeLabel}
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            {greeting}, Avery
+            {greeting}, {firstName}
           </h1>
           <p className="mt-1 text-sm text-muted">
             Here&apos;s how Orbit is performing across your workspace.

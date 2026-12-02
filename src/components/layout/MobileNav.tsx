@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Orbit, X } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
+import { useProfile } from "@/hooks/useProfile";
 import { useUiStore } from "@/hooks/useUiStore";
-import { currentAdmin } from "@/lib/mockData";
 import { cn } from "@/lib/utils";
 import { isActivePath, navItems } from "./nav";
 
@@ -19,6 +19,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const profile = useProfile((state) => state.profile);
 
   useEffect(() => {
     if (!open) return;
@@ -134,12 +135,12 @@ export function MobileNav() {
             onClick={() => setOpen(false)}
             className="flex items-center gap-2.5 rounded-lg p-1.5 transition-colors hover:bg-elevated"
           >
-            <Avatar name={currentAdmin.name} size="sm" />
+            <Avatar name={profile.name} src={profile.avatar || undefined} size="sm" />
             <span className="min-w-0">
               <span className="block truncate text-sm font-medium text-ink">
-                {currentAdmin.name}
+                {profile.name}
               </span>
-              <span className="block truncate text-xs text-muted">{currentAdmin.email}</span>
+              <span className="block truncate text-xs text-muted">{profile.email}</span>
             </span>
           </Link>
         </div>

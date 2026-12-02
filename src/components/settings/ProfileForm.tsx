@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Avatar } from "@/components/ui/Avatar";
@@ -7,37 +8,39 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import { useProfile } from "@/hooks/useProfile";
 import { toast } from "@/hooks/useToast";
+import { getErrorMessage } from "@/lib/utils";
 import { profileSchema, type ProfileFormValues } from "@/lib/validators";
-import { currentAdmin } from "@/lib/mockData";
-
-const defaultValues: ProfileFormValues = {
-  name: currentAdmin.name,
-  email: currentAdmin.email,
-  bio: "Running revenue operations at Orbit. I care about clean data and happy customers.",
-  avatar: "",
-};
 
 export function ProfileForm() {
+  const profile = useProfile((state) => state.profile);
+  const setProfile = useProfile((state) => state.setProfile);
   const {
     register,
     handleSubmit,
     watch,
     setValue,
+    reset,
     formState: { errors, isSubmitting, isDirty },
   } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
-    defaultValues,
+    defaultValues: profile,
   });
 
-  const name = watch("name") || currentAdmin.name;
+  useEffect(() => reset(profile), [profile, reset]);
+
+  const name = watch("name") || profile.name;
   const avatar = watch("avatar");
   const bio = watch("bio") ?? "";
 
   const onSubmit = handleSubmit(async (values) => {
-    // Simulated persistence; there is no profile API in this demo.
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    toast.success("Profile updated", `${values.name}'s profile has been saved.`);
+    try {
+      setProfile(values);
+      toast.success("Profile updated", `${values.name}'s profile has been saved.`);
+    } catch (error) {
+      toast.error("Couldn't update profile", getErrorMessage(error, "Unable to save your profile."));
+    }
   });
 
   return (

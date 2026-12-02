@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Orbit, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
-import { currentAdmin } from "@/lib/mockData";
+import { useProfile } from "@/hooks/useProfile";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/hooks/useUiStore";
 import { isActivePath, navItems } from "./nav";
@@ -13,6 +13,7 @@ export function Sidebar() {
   const pathname = usePathname();
   const collapsed = useUiStore((state) => state.sidebarCollapsed);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
+  const profile = useProfile((state) => state.profile);
 
   return (
     <aside
@@ -99,13 +100,13 @@ export function Sidebar() {
           )}
           title={collapsed ? "Account settings" : undefined}
         >
-          <Avatar name={currentAdmin.name} size="sm" />
+          <Avatar name={profile.name} src={profile.avatar || undefined} size="sm" />
           {!collapsed && (
             <span className="min-w-0">
               <span className="block truncate text-sm font-medium text-ink">
-                {currentAdmin.name}
+                {profile.name}
               </span>
-              <span className="block truncate text-xs text-muted">{currentAdmin.email}</span>
+              <span className="block truncate text-xs text-muted">{profile.email}</span>
             </span>
           )}
         </Link>

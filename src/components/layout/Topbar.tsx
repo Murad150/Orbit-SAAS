@@ -4,9 +4,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { Bell, CreditCard, LogOut, Menu, UserRound, UserPlus, Zap } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Dropdown, MenuItem, MenuSeparator } from "@/components/ui/Dropdown";
+import { useProfile } from "@/hooks/useProfile";
 import { useUiStore } from "@/hooks/useUiStore";
 import { toast } from "@/hooks/useToast";
-import { currentAdmin } from "@/lib/mockData";
 import { GlobalSearch } from "./GlobalSearch";
 import { ThemeToggle } from "./ThemeToggle";
 import { pageTitles } from "./nav";
@@ -36,6 +36,7 @@ export function Topbar() {
   const pathname = usePathname();
   const router = useRouter();
   const setMobileNavOpen = useUiStore((state) => state.setMobileNavOpen);
+  const profile = useProfile((state) => state.profile);
   const title = pageTitles[pathname] ?? "Orbit";
 
   return (
@@ -117,15 +118,15 @@ export function Topbar() {
           ariaLabel="Account menu"
           buttonClassName="h-9 w-9 rounded-full"
           panelWidth="w-60"
-          trigger={<Avatar name={currentAdmin.name} size="sm" />}
+          trigger={<Avatar name={profile.name} src={profile.avatar || undefined} size="sm" />}
         >
           {(close) => (
             <div>
               <div className="flex items-center gap-2.5 px-2.5 py-2.5">
-                <Avatar name={currentAdmin.name} size="md" />
+                <Avatar name={profile.name} src={profile.avatar || undefined} size="md" />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-ink">{currentAdmin.name}</p>
-                  <p className="truncate text-xs text-muted">{currentAdmin.email}</p>
+                  <p className="truncate text-sm font-medium text-ink">{profile.name}</p>
+                  <p className="truncate text-xs text-muted">{profile.email}</p>
                 </div>
               </div>
               <MenuSeparator />

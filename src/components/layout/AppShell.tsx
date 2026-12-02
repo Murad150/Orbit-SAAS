@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/Toast";
+import { useProfileSync } from "@/hooks/useProfile";
 import { useThemeSync } from "@/hooks/useTheme";
 import { useUiStore } from "@/hooks/useUiStore";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const hydrateSidebar = useUiStore((state) => state.hydrateSidebar);
 
   useThemeSync();
+  useProfileSync();
 
   useEffect(() => {
     hydrateSidebar();
